@@ -391,3 +391,9 @@ This section supplements the maintainer-authored README above. The original text
 - Mariana Trench exploration
 - Chernobyl exclusion-zone hazard profiling
 - Great Pyramid of Giza location analysis
+
+---
+
+## Repository navigation
+
+[Alphabetical file index](FILE_INDEX.md)
