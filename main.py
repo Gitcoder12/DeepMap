@@ -47,8 +47,12 @@ def register_deep_zone(data):
         print(f"{CLR_RED}⚠️ Value must be a valid integer parameter.{CLR_RESET}")
         return
 
-    grid_id = generate_grid_hash(lat, lon)
-    friction = calculate_terrain_friction(val, t_type)
+    try:
+        grid_id = generate_grid_hash(lat, lon)
+        friction = calculate_terrain_friction(val, t_type)
+    except ValueError as exc:
+        print(f"{CLR_RED}Invalid terrain profile: {exc}{CLR_RESET}")
+        return
     
     data["mapped_zones"][grid_id] = {
         "latitude": lat,
@@ -70,7 +74,11 @@ def scan_coordinates(data):
         print(f"{CLR_RED}⚠️ Coordinates must be numeric decimal floats.{CLR_RESET}")
         return
         
-    grid_id = generate_grid_hash(lat, lon)
+    try:
+        grid_id = generate_grid_hash(lat, lon)
+    except ValueError as exc:
+        print(f"{CLR_RED}Invalid coordinates: {exc}{CLR_RESET}")
+        return
     zone = data["mapped_zones"].get(grid_id)
     
     if not zone:
@@ -83,7 +91,11 @@ def scan_coordinates(data):
         print(f"  ⚠️ Navigation Hazard  : {CLR_RED}Friction Rating {zone['navigation_friction']}/100{CLR_RESET}")
 
 def main():
-    data = load_map_data()
+    try:
+        data = load_map_data()
+    except ValueError as exc:
+        print(f"{CLR_RED}Cannot load map data safely: {exc}{CLR_RESET}")
+        return
     
     while True:
         print(f"\n{CLR_DEEP_BLUE}=================================================={CLR_RESET}")
