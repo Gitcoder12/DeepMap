@@ -31,6 +31,32 @@ class GenerateGridHashTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             generate_grid_hash(float("nan"), 78)
 
+    def test_fine_grid_precision_keeps_cells_distinct(self):
+        first = generate_grid_hash(17.44, 78.38, precision=0.05)
+        second = generate_grid_hash(17.46, 78.38, precision=0.05)
+
+        self.assertEqual(first, "17.40_78.35")
+        self.assertEqual(second, "17.45_78.35")
+        self.assertNotEqual(first, second)
+
+    def test_non_power_of_ten_precision_is_preserved(self):
+        self.assertEqual(
+            generate_grid_hash(17.49, 78.49, precision=0.25),
+            "17.25_78.25",
+        )
+
+    def test_small_precision_does_not_collapse_to_one_decimal(self):
+        self.assertEqual(
+            generate_grid_hash(17.1234, 78.1234, precision=0.005),
+            "17.120_78.120",
+        )
+
+    def test_negative_fine_grid_uses_floor_not_truncation(self):
+        self.assertEqual(
+            generate_grid_hash(-1.21, -2.31, precision=0.05),
+            "-1.25_-2.35",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
