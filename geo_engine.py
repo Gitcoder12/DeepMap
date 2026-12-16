@@ -1,33 +1,53 @@
 """Coordinate grid and terrain-friction helpers for DeepMap."""
 
 import math
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR
+
+
+def _decimal_value(value, label: str) -> Decimal:
+    """Convert a public numeric input without importing binary float noise."""
+    try:
+        result = Decimal(str(value))
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ValueError(f"{label} must be a finite numeric value.") from exc
+    if not result.is_finite():
+        raise ValueError(f"{label} must be a finite numeric value.")
+    return result
 
 
 def generate_grid_hash(lat, lon, precision=1.0):
-    """Map valid latitude/longitude values to a coarse grid-cell identifier.
+    """Map coordinates to a deterministic grid cell at the requested precision.
 
-    Coordinates are validated before quantization so invalid GPS values and a
-    zero/negative grid precision cannot silently produce misleading cells.
+    Decimal arithmetic avoids boundary drift, and the identifier preserves
+    enough decimal places to distinguish every cell supported by precision.
     """
-    try:
-        lat = float(lat)
-        lon = float(lon)
-        precision = float(precision)
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Coordinates and precision must be numeric values.") from exc
+    lat_decimal = _decimal_value(lat, "Latitude")
+    lon_decimal = _decimal_value(lon, "Longitude")
+    precision_decimal = _decimal_value(precision, "Grid precision")
 
-    if not all(math.isfinite(value) for value in (lat, lon, precision)):
-        raise ValueError("Coordinates and precision must be finite numbers.")
-    if not -90 <= lat <= 90:
+    if not Decimal("-90") <= lat_decimal <= Decimal("90"):
         raise ValueError("Latitude must be between -90 and 90 degrees.")
-    if not -180 <= lon <= 180:
+    if not Decimal("-180") <= lon_decimal <= Decimal("180"):
         raise ValueError("Longitude must be between -180 and 180 degrees.")
-    if precision <= 0:
+    if precision_decimal <= 0:
         raise ValueError("Grid precision must be greater than zero.")
 
-    grid_lat = math.floor(lat / precision) * precision
-    grid_lon = math.floor(lon / precision) * precision
-    return f"{grid_lat:.1f}_{grid_lon:.1f}"
+    grid_lat = (
+        (lat_decimal / precision_decimal).to_integral_value(rounding=ROUND_FLOOR)
+        * precision_decimal
+    )
+    grid_lon = (
+        (lon_decimal / precision_decimal).to_integral_value(rounding=ROUND_FLOOR)
+        * precision_decimal
+    )
+
+    # Keep the historical one-decimal default format, while retaining all
+    # decimal places required by finer or non-power-of-ten grid sizes.
+    precision_scale = max(1, -precision_decimal.normalize().as_tuple().exponent)
+    quantum = Decimal(1).scaleb(-precision_scale)
+    grid_lat = grid_lat.quantize(quantum)
+    grid_lon = grid_lon.quantize(quantum)
+    return f"{grid_lat:.{precision_scale}f}_{grid_lon:.{precision_scale}f}"
 
 
 def calculate_terrain_friction(vertical_value, terrain_type):
