@@ -5,9 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: deepmap-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   tests:
@@ -19,5 +24,7 @@ jobs:
           python-version: "3.11"
       - name: Compile source and tests
         run: python -m compileall -q .
+      - name: Validate bundled JSON data
+        run: python -m json.tool locations.json > /dev/null
       - name: Run tests
         run: python -m unittest discover -s tests -v
