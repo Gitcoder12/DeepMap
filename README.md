@@ -1,5 +1,29 @@
 # 🌊 DeepMap
 
+<!-- BOOK-NAV-START -->
+## Contents
+
+| Chapter | Type |
+|---|---|
+| 01 · [🌐 Coordinate Mapping](#coordinate-mapping) | Chapter |
+| 02 · [📡 Terrain Intelligence](#terrain-intelligence) | Chapter |
+| 03 · [🧭 Interest Point Exploration](#interest-point-exploration) | Chapter |
+| 04 · [⚠️ Hazard Analysis](#hazard-analysis) | Chapter |
+| 05 · [🛰️ Geospatial Discovery](#geospatial-discovery) | Chapter |
+| 06 · [💾 Local Persistence](#local-persistence) | Chapter |
+| 07 · [DeepMap Does NOT:](#deepmap-does-not) | Section |
+| 08 · [DeepMap Does:](#deepmap-does) | Section |
+| 09 · [🏔 Mountain Expeditions](#mountain-expeditions) | Section |
+| 10 · [🌊 Deep Ocean Sites](#deep-ocean-sites) | Section |
+| 11 · [🏛 Ancient Structures](#ancient-structures) | Section |
+| 12 · [🚨 Restricted Areas](#restricted-areas) | Section |
+| 13 · [☢️ Hazard Zones](#hazard-zones) | Section |
+| 14 · [🔬 Scientific Sites](#scientific-sites) | Section |
+<!-- BOOK-NAV-END -->
+
+---
+
+
 > Explore the world's most extreme locations.
 
 DeepMap is a zero-dependency, open-source geospatial exploration engine designed to map, analyze, and investigate some of the most remote, dangerous, mysterious, and fascinating locations on Earth.
@@ -392,8 +416,3 @@ This section supplements the maintainer-authored README above. The original text
 - Chernobyl exclusion-zone hazard profiling
 - Great Pyramid of Giza location analysis
 
----
-
-## Repository navigation
-
-[Alphabetical file index](FILE_INDEX.md)
