@@ -397,3 +397,17 @@ This section supplements the maintainer-authored README above. The original text
 ## Repository navigation
 
 [Alphabetical file index](FILE_INDEX.md)
+
+## Engineering & science magazines and research journals
+
+**Magazines**
+- [IEEE Spectrum](https://spectrum.ieee.org/) — geospatial technology, sensing and computing.
+- [New Scientist](https://www.newscientist.com/) — earth science, exploration and environmental research.
+- [National Geographic](https://www.nationalgeographic.com/) — geography, exploration and natural environments.
+
+**Peer-reviewed research**
+- [ISPRS Journal of Photogrammetry and Remote Sensing](https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing) — mapping, photogrammetry and remote sensing.
+- [International Journal of Geographical Information Science](https://www.tandfonline.com/journals/tgis20) — GIS methods and spatial analysis.
+- [Remote Sensing of Environment](https://www.sciencedirect.com/journal/remote-sensing-of-environment) — environmental observation and remote sensing.
+
+**Evidence rule:** distinguish mapped facts, modelled terrain, inferred hazards and unverified points of interest. Preserve coordinate reference systems, source dates, spatial resolution and uncertainty.
